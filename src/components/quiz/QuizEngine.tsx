@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { questionThemes } from "@/data/quiz-theme";
 import { useQuizState } from "@/hooks/useQuizState";
 import { ProgressBar } from "./ProgressBar";
 import { OptionButton } from "./OptionButton";
 import { InsightInterstitial } from "./InsightInterstitial";
-import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { calculateScores } from "@/lib/scoring/engine";
 import { detectGaps } from "@/lib/scoring/gaps";
 import { getCardType } from "@/data/card-types";
@@ -111,67 +110,31 @@ export function QuizEngine() {
   // Show insight interstitial if active
   if (showingInsight) {
     return (
-      <AnimatePresence mode="wait">
-        <InsightInterstitial
-          key="insight"
-          insight={showingInsight}
-          theme={theme}
-          onContinue={dismissInsight}
-        />
-      </AnimatePresence>
+      <InsightInterstitial
+        key="insight"
+        insight={showingInsight}
+        theme={theme}
+        onContinue={dismissInsight}
+      />
     );
   }
 
   return (
-    <div
-      className="flex flex-col min-h-dvh relative overflow-hidden"
-      style={{
-        background: `linear-gradient(160deg, ${theme.gradientFrom}, ${theme.gradientTo})`,
-        transition: "background 0.5s ease",
-      }}
-    >
-      <GrainOverlay />
-
-      {/* Header with progress (persistent across questions for tick animation) */}
-      <header className="w-full py-4 px-6 relative z-10">
-        <div className="max-w-2xl mx-auto">
+    <div className="flex flex-col min-h-dvh bg-white">
+      {/* Header with progress */}
+      <header className="w-full py-3 px-6">
+        <div className="max-w-md mx-auto">
           <ProgressBar current={currentQuestionIndex} total={totalActive} theme={theme} />
         </div>
       </header>
 
-      {/* Question area — slides horizontally between questions */}
-      <main className="flex-1 flex flex-col justify-center px-6 py-8 relative z-1 overflow-hidden">
-        <div className="max-w-2xl mx-auto w-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={question.id}
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -60 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-8"
-            >
-              {/* Recta final: milestone banner before the last two (fiscal) questions */}
-              {question.id === "p8" && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 18 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-display font-bold uppercase tracking-wide"
-                  style={{
-                    background: `${theme.accentColor}22`,
-                    color: theme.accentColor,
-                    border: `1px solid ${theme.accentColor}55`,
-                  }}
-                >
-                  <span>⚽</span>
-                  <span>Recta final · últimas 2 preguntas</span>
-                </motion.div>
-              )}
-
+      {/* Question area */}
+      <main className="flex-1 flex flex-col justify-center px-6 py-8">
+        <div className="max-w-md mx-auto w-full">
+          <div key={question.id} className="space-y-6">
               {/* Question title */}
               <h2
-                className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold leading-tight"
+                className="text-[22px] sm:text-2xl font-display font-semibold tracking-tight leading-tight"
                 style={{ color: theme.textColor }}
               >
                 {question.title}
@@ -179,8 +142,8 @@ export function QuizEngine() {
 
               {/* Multi-select hint */}
               {question.multiSelect && (
-                <p className="text-sm -mt-4" style={{ color: theme.mutedColor }}>
-                  Puedes elegir más de una opción
+                <p className="text-xs -mt-3" style={{ color: theme.mutedColor }}>
+                  Puedes elegir más de una
                 </p>
               )}
 
@@ -188,20 +151,20 @@ export function QuizEngine() {
               <div
                 className={
                   layout === "card"
-                    ? "grid grid-cols-1 min-[400px]:grid-cols-2 gap-4 auto-rows-fr"
-                    : "space-y-3"
+                    ? "grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 auto-rows-fr"
+                    : "space-y-2.5"
                 }
               >
                 {question.options.map((option, index) => (
                   <motion.div
                     key={option.id}
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      delay: 0.15 + index * 0.07,
+                      delay: 0.08 + index * 0.025,
                       type: "spring",
-                      stiffness: 400,
-                      damping: 20,
+                      stiffness: 260,
+                      damping: 24,
                     }}
                   >
                     <OptionButton
@@ -220,57 +183,48 @@ export function QuizEngine() {
                   </motion.div>
                 ))}
               </div>
-            </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
       </main>
 
       {/* Navigation */}
-        <footer className="w-full py-6 px-6 relative z-10">
-          <div className="max-w-2xl mx-auto flex items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={previousQuestion}
-              disabled={currentQuestionIndex === 0}
-              className="px-6 py-3 text-sm font-medium transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
-              style={{ color: theme.mutedColor }}
-            >
-              ← Anterior
-            </button>
+      <footer className="w-full py-5 px-6">
+        <div className="max-w-md mx-auto flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={previousQuestion}
+            disabled={currentQuestionIndex === 0}
+            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors disabled:opacity-0 disabled:cursor-not-allowed"
+            style={{ color: theme.mutedColor }}
+          >
+            <span aria-hidden>←</span>
+            <span>Anterior</span>
+          </button>
 
-            {(question.multiSelect || isLastQuestion) && (
-              <motion.button
-                type="button"
-                onClick={handleNext}
-                disabled={!hasAnswer || isSubmitting}
-                whileTap={{ scale: 0.94, transition: { type: "spring", stiffness: 500, damping: 18 } }}
-                whileHover={
-                  !hasAnswer || isSubmitting
-                    ? undefined
-                    : { scale: 1.04, transition: { type: "spring", stiffness: 400, damping: 20 } }
-                }
-                className="group px-8 py-3 font-display font-bold rounded-full transition-shadow duration-300 disabled:opacity-30 disabled:cursor-not-allowed shadow-lg hover:shadow-xl"
-                style={{
-                  background: theme.accentColor,
-                  color: theme.gradientFrom,
-                  boxShadow:
-                    !hasAnswer || isSubmitting
-                      ? undefined
-                      : `0 8px 24px ${theme.accentColor}55`,
-                }}
-              >
-                {isSubmitting ? (
-                  "Calculando..."
-                ) : (
-                  <span className="inline-flex items-center gap-2">
-                    <span>{isLastQuestion ? "Ver mi resultado" : "Siguiente"}</span>
-                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                  </span>
-                )}
-              </motion.button>
-            )}
-          </div>
-        </footer>
+          {(question.multiSelect || isLastQuestion) && (
+            <motion.button
+              type="button"
+              onClick={handleNext}
+              disabled={!hasAnswer || isSubmitting}
+              whileTap={{
+                scale: 0.98,
+                transition: { type: "spring", stiffness: 500, damping: 22 },
+              }}
+              className="px-6 py-3 text-sm font-medium rounded-full transition-[filter] duration-150 disabled:opacity-30 disabled:cursor-not-allowed hover:brightness-[0.94]"
+              style={{
+                background: theme.accentColor,
+                color: "#FFFFFF",
+              }}
+            >
+              {isSubmitting
+                ? "Calculando..."
+                : isLastQuestion
+                  ? "Ver mi resultado"
+                  : "Siguiente"}
+            </motion.button>
+          )}
+        </div>
+      </footer>
     </div>
   );
 }

@@ -49,9 +49,9 @@ const toneColor: Record<
   string
 > = {
   neutral: "currentColor",
-  success: "#22c55e",
-  danger: "#ef4444",
-  warning: "#f59e0b",
+  success: "#15803D",
+  danger: "#B91C1C",
+  warning: "#B45309",
 };
 
 interface OptionButtonProps {
@@ -73,7 +73,9 @@ function Visual({
 }) {
   if (visual.kind === "emoji") {
     return (
-      <span className={size === "lg" ? "text-4xl leading-none" : "text-2xl leading-none"}>
+      <span
+        className={size === "lg" ? "text-2xl leading-none" : "text-xl leading-none"}
+      >
         {visual.value}
       </span>
     );
@@ -82,8 +84,8 @@ function Visual({
   const color = toneColor[visual.tone ?? "neutral"];
   return (
     <Icon
-      size={size === "lg" ? 32 : 24}
-      strokeWidth={2}
+      size={size === "lg" ? 22 : 20}
+      strokeWidth={1.75}
       style={{ color }}
       aria-hidden
     />
@@ -104,24 +106,19 @@ export function OptionButton({
       <motion.button
         type="button"
         onClick={onClick}
-        whileTap={{ scale: 0.94, transition: { type: "spring", stiffness: 500, damping: 18 } }}
-        whileHover={{
-          scale: 1.03,
-          y: -2,
-          transition: { type: "spring", stiffness: 400, damping: 20 },
+        whileTap={{
+          scale: 0.98,
+          transition: { type: "spring", stiffness: 500, damping: 22 },
         }}
-        className="w-full h-full flex flex-col items-start gap-3 p-5 rounded-2xl border-2 text-left transition-[box-shadow,border-color,background] duration-200 backdrop-blur-sm hover:shadow-lg"
+        className="w-full h-full flex flex-col items-start gap-2 p-4 rounded-3xl border text-left transition-colors duration-150"
         style={{
           background: selected ? theme.optionSelectedBg : theme.optionBg,
           borderColor: selected ? theme.optionSelectedBorder : theme.optionBorder,
           color: selected ? theme.optionSelectedText : theme.optionText,
-          boxShadow: selected
-            ? `0 8px 24px ${theme.accentColor}33`
-            : undefined,
         }}
       >
         <Visual visual={visual} size="lg" />
-        <span className="text-sm font-light leading-snug">{label}</span>
+        <span className="text-sm font-medium leading-snug">{label}</span>
       </motion.button>
     );
   }
@@ -130,29 +127,24 @@ export function OptionButton({
     <motion.button
       type="button"
       onClick={onClick}
-      whileTap={{ scale: 0.96, transition: { type: "spring", stiffness: 500, damping: 18 } }}
-      whileHover={{
-        scale: 1.015,
-        x: 2,
-        transition: { type: "spring", stiffness: 400, damping: 20 },
+      whileTap={{
+        scale: 0.98,
+        transition: { type: "spring", stiffness: 500, damping: 22 },
       }}
-      className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl border-2 text-left transition-[box-shadow,border-color,background] duration-200 backdrop-blur-sm"
+      className="w-full flex items-center gap-3 px-5 py-3.5 rounded-full border text-left transition-colors duration-150"
       style={{
         background: selected ? theme.optionSelectedBg : theme.optionBg,
         borderColor: selected ? theme.optionSelectedBorder : theme.optionBorder,
         color: selected ? theme.optionSelectedText : theme.optionText,
-        boxShadow: selected
-          ? `0 6px 20px ${theme.accentColor}33`
-          : undefined,
       }}
     >
-      <span className="shrink-0 flex items-center justify-center w-8">
+      <span className="shrink-0 flex items-center justify-center w-6">
         <Visual visual={visual} size="sm" />
       </span>
-      <span className="text-base font-light leading-snug flex-1">{label}</span>
+      <span className="text-[15px] font-medium leading-snug flex-1">{label}</span>
       {multiSelect && (
         <div
-          className="ml-auto shrink-0 w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all"
+          className="ml-auto shrink-0 w-5 h-5 rounded-full border flex items-center justify-center transition-colors"
           style={{
             borderColor: selected ? theme.optionSelectedBorder : theme.optionBorder,
             background: selected ? theme.accentColor : "transparent",
@@ -160,10 +152,10 @@ export function OptionButton({
         >
           {selected && (
             <svg
-              className="w-4 h-4"
+              className="w-3 h-3"
               fill="none"
               viewBox="0 0 24 24"
-              stroke={theme.gradientFrom}
+              stroke="#FFFFFF"
               strokeWidth={3}
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />

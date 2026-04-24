@@ -2,19 +2,26 @@
 
 @theme inline {
   /* Light theme base */
-  --color-background: #FAFAFA;
-  --color-foreground: #1A1A1A;
+  --color-background: #FFFFFF;
+  --color-foreground: #111111;
   --color-surface: #FFFFFF;
-  --color-surface-light: #F0F0F0;
-  --color-muted: #6B7280;
-  --color-border: #E5E7EB;
+  --color-surface-light: #F7F7F8;
+  --color-muted: #6B6B6B;
+  --color-border: #EEEAE4;
 
-  /* T1 accent */
+  /* Quiz IG-clean tokens */
+  --color-bg: #FFFFFF;
+  --color-ink: #111111;
+  --color-ink-muted: #6B6B6B;
+  --color-line: #EEEAE4;
+  --color-line-strong: #D9D5CF;
+
+  /* T1 accent (único en el quiz) */
   --color-coral: #DA3B2B;
   --color-coral-light: #E26153;
   --color-coral-dark: #B8321F;
 
-  /* Level gradients */
+  /* Level gradients (solo para PlayerCard / results) */
   --color-champion-from: #D4A017;
   --color-champion-to: #E8751A;
   --color-primera-from: #1B7A3D;
@@ -30,7 +37,7 @@
 
   /* Fonts */
   --font-sans: var(--font-inter);
-  --font-display: var(--font-jakarta);
+  --font-display: var(--font-sora);
 }
 
 body {
@@ -87,18 +94,3 @@ html {
   50% { opacity: 1; }
 }
 
-/* Progress bar shimmer: subtle highlight loop across filled portion */
-@keyframes quiz-progress-shimmer-loop {
-  0% { background-position: 200% 0; }
-  100% { background-position: -100% 0; }
-}
-
-.quiz-progress-shimmer {
-  animation: quiz-progress-shimmer-loop 2.6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .quiz-progress-shimmer {
-    animation: none;
-  }
-}

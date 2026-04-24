@@ -11,9 +11,6 @@ interface InsightInterstitialProps {
   onContinue: () => void;
 }
 
-// Dynamic auto-advance based on content length.
-// Only headline + opener are shown now (subtext removed) so timings are tighter.
-// Formula: 2000ms base + 250ms per word, clamped to [5s, 9s].
 function computeAutoAdvanceMs(insight: InsightMessage): number {
   const wordCount = `${insight.opener} ${insight.headline}`
     .trim()
@@ -49,70 +46,60 @@ export function InsightInterstitial({
 
   return (
     <motion.div
-      className="flex flex-col min-h-dvh relative overflow-hidden"
-      style={{
-        background: `linear-gradient(160deg, ${theme.gradientFrom}, ${theme.gradientTo})`,
-      }}
+      className="flex flex-col min-h-dvh bg-white"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.22 }}
     >
-      {/* Content centered */}
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-12">
-        <div className="max-w-lg mx-auto text-center space-y-6">
-          {/* Emoji */}
+        <div className="max-w-md mx-auto text-center space-y-5">
           <motion.div
-            className="text-6xl"
-            initial={{ scale: 0, rotate: -10 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 15 }}
+            className="text-5xl"
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22 }}
           >
             {insight.emoji}
           </motion.div>
 
-          {/* Personalized opener (emotional hook based on previous answer) */}
           <motion.p
-            className="text-lg sm:text-xl font-display font-bold uppercase tracking-wide"
+            className="text-xs font-display font-semibold uppercase tracking-wider"
             style={{ color: theme.accentColor }}
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.08 }}
           >
             {insight.opener}
           </motion.p>
 
-          {/* Headline stat */}
           <motion.h2
-            className="text-2xl sm:text-3xl font-display font-extrabold leading-tight"
+            className="text-xl sm:text-2xl font-display font-semibold tracking-tight leading-snug"
             style={{ color: theme.textColor }}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.14 }}
           >
             {insight.headline}
           </motion.h2>
 
-          {/* Source citation */}
           <motion.p
-            className="text-xs opacity-50"
-            style={{ color: theme.textColor }}
+            className="text-[11px]"
+            style={{ color: theme.mutedColor }}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5 }}
-            transition={{ delay: 0.3 }}
+            animate={{ opacity: 0.7 }}
+            transition={{ delay: 0.2 }}
           >
             Fuente: {insight.source}
           </motion.p>
         </div>
       </main>
 
-      {/* Bottom: continue button + progress */}
       <footer className="w-full py-6 px-6">
-        <div className="max-w-lg mx-auto space-y-4">
-          {/* Subtle auto-advance indicator */}
+        <div className="max-w-md mx-auto space-y-3">
           <p
-            className="text-xs text-center opacity-40"
-            style={{ color: theme.textColor }}
+            className="text-xs text-center"
+            style={{ color: theme.mutedColor, opacity: 0.6 }}
             aria-live="polite"
           >
             Auto-avanza en {secondsLeft}s
@@ -121,22 +108,20 @@ export function InsightInterstitial({
           <motion.button
             type="button"
             onClick={onContinue}
-            whileTap={{ scale: 0.95, transition: { type: "spring", stiffness: 500, damping: 18 } }}
-            whileHover={{ scale: 1.02, transition: { type: "spring", stiffness: 400, damping: 20 } }}
-            className="group w-full py-3.5 font-display font-bold rounded-full transition-shadow duration-300 shadow-lg hover:shadow-xl text-center"
+            whileTap={{
+              scale: 0.98,
+              transition: { type: "spring", stiffness: 500, damping: 22 },
+            }}
+            className="w-full py-3 text-sm font-medium rounded-full transition-[filter] duration-150 hover:brightness-[0.94]"
             style={{
               background: theme.accentColor,
-              color: theme.gradientFrom,
-              boxShadow: `0 8px 24px ${theme.accentColor}55`,
+              color: "#FFFFFF",
             }}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
+            transition={{ delay: 0.26 }}
           >
-            <span className="inline-flex items-center justify-center gap-2">
-              <span>Continuar</span>
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </span>
+            Continuar
           </motion.button>
         </div>
       </footer>
