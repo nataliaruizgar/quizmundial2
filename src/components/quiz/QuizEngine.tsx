@@ -76,19 +76,11 @@ export function QuizEngine() {
     [question, isLastQuestion, setAnswer, toggleMultiSelect, advanceWithInsight]
   );
 
-  const handleNext = useCallback(() => {
-    if (isLastQuestion) {
-      handleSubmit();
-    } else {
-      advanceWithInsight();
-    }
-  }, [isLastQuestion, advanceWithInsight]);
-
   const handleSubmit = useCallback(async () => {
     setIsSubmitting(true);
     router.push("/processing");
 
-    const { attributes, totalScore, cardType, businessCategory } =
+    const { attributes, totalScore, businessCategory } =
       calculateScores(answers);
     const gaps = detectGaps(answers);
     const card = getCardType(totalScore);
@@ -106,6 +98,14 @@ export function QuizEngine() {
 
     router.push("/results");
   }, [answers, router, setResults, setIsSubmitting]);
+
+  const handleNext = useCallback(() => {
+    if (isLastQuestion) {
+      handleSubmit();
+    } else {
+      advanceWithInsight();
+    }
+  }, [isLastQuestion, advanceWithInsight, handleSubmit]);
 
   // Show insight interstitial if active
   if (showingInsight) {

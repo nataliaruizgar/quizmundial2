@@ -37,8 +37,8 @@ function useCountUp(target: number, durationMs = 1400, delayMs = 600) {
     ).matches;
 
     if (prefersReducedMotion) {
-      setValue(target);
-      return;
+      const id = requestAnimationFrame(() => setValue(target));
+      return () => cancelAnimationFrame(id);
     }
 
     const tick = (now: number) => {

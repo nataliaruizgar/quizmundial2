@@ -19,7 +19,7 @@ export default function ProcessingPage() {
   const { isComplete } = useQuizState();
   const [progress, setProgress] = useState(0);
   const [completedSteps, setCompletedSteps] = useState(0);
-  const startTime = useRef(Date.now());
+  const startTime = useRef<number | null>(null);
 
   useEffect(() => {
     if (isComplete) {
@@ -28,10 +28,11 @@ export default function ProcessingPage() {
   }, [isComplete, router]);
 
   useEffect(() => {
+    startTime.current = Date.now();
     const stepInterval = TOTAL_DURATION / steps.length;
 
     const progressTimer = setInterval(() => {
-      const elapsed = Date.now() - startTime.current;
+      const elapsed = Date.now() - (startTime.current ?? Date.now());
       const pct = Math.min(Math.round((elapsed / TOTAL_DURATION) * 100), 100);
       setProgress(pct);
 
