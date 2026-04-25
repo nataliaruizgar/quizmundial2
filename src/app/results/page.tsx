@@ -77,7 +77,7 @@ export default function ResultsPage() {
           transition={{ delay: 0.55 }}
           className="text-center"
         >
-          <p className="text-muted text-base leading-relaxed max-w-75 mx-auto text-balance">{cardType.tone}</p>
+          <p className="text-muted text-base leading-relaxed max-w-md mx-auto text-balance">{cardType.tone}</p>
         </motion.section>
 
         {/* 4. Compact unlock section (gaps pills + email) */}
