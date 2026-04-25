@@ -26,6 +26,7 @@ export function QuizEngine() {
     previousQuestion,
     setResults,
     setIsSubmitting,
+    reset,
     getCurrentQuestion,
     getTotalActiveQuestions,
     getIsLastQuestion,
@@ -62,27 +63,14 @@ export function QuizEngine() {
     nextQuestion();
   }, [nextQuestion]);
 
-  const handleOptionClick = useCallback(
-    (optionId: string) => {
-      if (question.multiSelect) {
-        toggleMultiSelect(question.id, optionId);
-      } else {
-        setAnswer(question.id, optionId);
-        if (!isLastQuestion) {
-          setTimeout(() => advanceWithInsight(), 350);
-        }
-      }
-    },
-    [question, isLastQuestion, setAnswer, toggleMultiSelect, advanceWithInsight]
-  );
-
   const handleSubmit = useCallback(async () => {
     setIsSubmitting(true);
     router.push("/processing");
 
+    const latestAnswers = useQuizState.getState().answers;
     const { attributes, totalScore, businessCategory } =
-      calculateScores(answers);
-    const gaps = detectGaps(answers);
+      calculateScores(latestAnswers);
+    const gaps = detectGaps(latestAnswers);
     const card = getCardType(totalScore);
 
     await new Promise((resolve) => setTimeout(resolve, 4500));
@@ -97,7 +85,32 @@ export function QuizEngine() {
     });
 
     router.push("/results");
-  }, [answers, router, setResults, setIsSubmitting]);
+  }, [router, setResults, setIsSubmitting]);
+
+  const handleOptionClick = useCallback(
+    (optionId: string) => {
+      if (question.multiSelect) {
+        toggleMultiSelect(question.id, optionId);
+      } else {
+        setAnswer(question.id, optionId);
+        setTimeout(() => {
+          if (isLastQuestion) {
+            handleSubmit();
+          } else {
+            advanceWithInsight();
+          }
+        }, 350);
+      }
+    },
+    [
+      question,
+      isLastQuestion,
+      setAnswer,
+      toggleMultiSelect,
+      advanceWithInsight,
+      handleSubmit,
+    ]
+  );
 
   const handleNext = useCallback(() => {
     if (isLastQuestion) {
@@ -106,6 +119,26 @@ export function QuizEngine() {
       advanceWithInsight();
     }
   }, [isLastQuestion, advanceWithInsight, handleSubmit]);
+
+  const handleRestart = useCallback(() => {
+    const hasAnswers = Object.keys(useQuizState.getState().answers).length > 0;
+    if (hasAnswers) {
+      const confirmed = window.confirm(
+        "¿Volver al inicio? Se perderán tus respuestas."
+      );
+      if (!confirmed) return;
+    }
+    reset();
+    router.push("/");
+  }, [reset, router]);
+
+  const handleBack = useCallback(() => {
+    if (currentQuestionIndex === 0) {
+      handleRestart();
+    } else {
+      previousQuestion();
+    }
+  }, [currentQuestionIndex, handleRestart, previousQuestion]);
 
   // Show insight interstitial if active
   if (showingInsight) {
@@ -183,25 +216,39 @@ export function QuizEngine() {
                   </motion.div>
                 ))}
               </div>
+
+              {/* Back button under options */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleBack}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:opacity-70"
+                  style={{ color: theme.mutedColor }}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                  <span>Atrás</span>
+                </button>
+              </div>
           </div>
         </div>
       </main>
 
       {/* Navigation */}
-      <footer className="w-full py-5 px-6">
-        <div className="max-w-md mx-auto flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={previousQuestion}
-            disabled={currentQuestionIndex === 0}
-            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors disabled:opacity-0 disabled:cursor-not-allowed"
-            style={{ color: theme.mutedColor }}
-          >
-            <span aria-hidden>←</span>
-            <span>Anterior</span>
-          </button>
-
-          {(question.multiSelect || isLastQuestion) && (
+      {(question.multiSelect || isLastQuestion) && (
+        <footer className="w-full py-5 px-6">
+          <div className="max-w-md mx-auto flex items-center justify-end gap-4">
             <motion.button
               type="button"
               onClick={handleNext}
@@ -222,9 +269,9 @@ export function QuizEngine() {
                   ? "Ver mi resultado"
                   : "Siguiente"}
             </motion.button>
-          )}
-        </div>
-      </footer>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

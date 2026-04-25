@@ -14,9 +14,12 @@ export type OptionVisual =
 /** Names of Lucide icons used across the quiz. Keep in sync with imports in OptionButton. */
 export type LucideIconName =
   | "Package"
+  | "Shirt"
   | "UtensilsCrossed"
   | "HeartPulse"
+  | "Sparkles"
   | "Globe"
+  | "Laptop"
   | "Store"
   | "ShoppingCart"
   | "Monitor"
@@ -95,6 +98,8 @@ export interface CardType {
   gradientFrom: string;
   gradientTo: string;
   tone: string;
+  /** Plain-language verdict shown above and inside the card. */
+  tagline: string;
 }
 
 export interface AttributeScore {

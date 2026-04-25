@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useQuizState } from "@/hooks/useQuizState";
-import { PlayerCard } from "@/components/results/PlayerCard";
+import { ResultHero } from "@/components/results/ResultHero";
+import { TierLadder } from "@/components/results/TierLadder";
 import { DiagnosisSection } from "@/components/results/DiagnosisSection";
-import { ShareButtons } from "@/components/results/ShareButtons";
 import { UnlockSection } from "@/components/results/UnlockSection";
 import { GradientBackground } from "@/components/ui/GradientBackground";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
@@ -34,8 +34,6 @@ export default function ResultsPage() {
   if (!isComplete || !totalScore || !attributes || !cardType || !businessCategory || !gaps) {
     return null;
   }
-
-  const quizUrl = typeof window !== "undefined" ? window.location.origin : "";
 
   return (
     <div className="min-h-dvh bg-background text-foreground relative overflow-hidden">
@@ -66,40 +64,24 @@ export default function ResultsPage() {
       </header>
 
       <main className="max-w-2xl mx-auto px-6 py-8 space-y-6 sm:space-y-10 relative z-1">
-        {/* 1. Card type name — ABOVE the card, big and bold */}
+        {/* 1. Hero: antetítulo + número + tier name + tagline */}
+        <ResultHero totalScore={totalScore} cardType={cardType} />
+
+        {/* 2. Tier ladder — where you stand */}
+        <TierLadder totalScore={totalScore} cardType={cardType} />
+
+        {/* 3. Tone message */}
         <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.55 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-foreground">
-            {cardType.name}
-          </h2>
-        </motion.section>
-
-        {/* 2. Player Card */}
-        <section>
-          <PlayerCard
-            totalScore={totalScore}
-            attributes={attributes}
-            cardType={cardType}
-            businessCategory={businessCategory}
-          />
-        </section>
-
-        {/* 3. Tone message — below card */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="text-center"
-        >
-          <p className="text-muted text-base leading-relaxed max-w-[300px] mx-auto text-balance">{cardType.tone}</p>
+          <p className="text-muted text-base leading-relaxed max-w-75 mx-auto text-balance">{cardType.tone}</p>
         </motion.section>
 
         {/* 4. Compact unlock section (gaps pills + email) */}
-        {!unlocked && gaps.length > 0 && (
+        {!unlocked && (
           <section>
             <UnlockSection
               gaps={gaps}
@@ -110,20 +92,7 @@ export default function ResultsPage() {
           </section>
         )}
 
-        {/* 5. Share buttons — below unlock section */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <ShareButtons
-            quizUrl={quizUrl}
-            score={totalScore}
-            cardName={cardType.name}
-          />
-        </motion.section>
-
-        {/* 6. AFTER UNLOCK: Full diagnosis + CTA */}
+        {/* 5. AFTER UNLOCK: Full diagnosis + CTA */}
         {unlocked && (
           <>
             <motion.div

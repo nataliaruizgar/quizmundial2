@@ -9,13 +9,16 @@ import {
   Globe,
   HeartPulse,
   HelpCircle,
+  Laptop,
   MapPin,
   MessageCircle,
   Monitor,
   Package,
   RefreshCw,
+  Shirt,
   ShoppingCart,
   Smartphone,
+  Sparkles,
   Store,
   UtensilsCrossed,
   XCircle,
@@ -26,9 +29,12 @@ import type { QuestionTheme } from "@/data/quiz-theme";
 
 const iconMap: Record<LucideIconName, LucideIcon> = {
   Package,
+  Shirt,
   UtensilsCrossed,
   HeartPulse,
+  Sparkles,
   Globe,
+  Laptop,
   Store,
   ShoppingCart,
   Monitor,
@@ -62,6 +68,19 @@ interface OptionButtonProps {
   multiSelect?: boolean;
   layout?: "card" | "list";
   theme: QuestionTheme;
+}
+
+/** Splits "Main text (paren detail)" into a primary span + smaller muted paren. */
+function OptionLabel({ label }: { label: string }) {
+  const match = label.match(/^(.*?)\s*(\([^)]*\))\s*$/);
+  if (!match) return <>{label}</>;
+  const [, main, paren] = match;
+  return (
+    <>
+      {main}{" "}
+      <span className="text-[12px] opacity-60 font-normal">{paren}</span>
+    </>
+  );
 }
 
 function Visual({
@@ -141,7 +160,9 @@ export function OptionButton({
       <span className="shrink-0 flex items-center justify-center w-6">
         <Visual visual={visual} size="sm" />
       </span>
-      <span className="text-[15px] font-medium leading-snug flex-1">{label}</span>
+      <span className="text-[15px] font-medium leading-snug flex-1">
+        <OptionLabel label={label} />
+      </span>
       {multiSelect && (
         <div
           className="ml-auto shrink-0 w-5 h-5 rounded-full border flex items-center justify-center transition-colors"

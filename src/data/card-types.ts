@@ -10,6 +10,7 @@ export const cardTypes: CardType[] = [
     gradientFrom: "#D4A017",
     gradientTo: "#E8751A",
     tone: "Pocos negocios en México están tan listos como el tuyo. Solo faltan detalles.",
+    tagline: "Tu negocio puede aprovechar el Mundial al máximo",
   },
   {
     id: "first_division",
@@ -19,7 +20,8 @@ export const cardTypes: CardType[] = [
     colorLight: "silver-light",
     gradientFrom: "#006847",
     gradientTo: "#0B9E57",
-    tone: "Tu negocio está por encima de la mayoría. Hay huecos que te cuestan ventas, pero son fáciles de cerrar.",
+    tone: "Estás por encima de la mayoría. Quedan huecos fáciles de cerrar.",
+    tagline: "Tu negocio está listo, con ajustes menores",
   },
   {
     id: "reinforcements",
@@ -29,7 +31,8 @@ export const cardTypes: CardType[] = [
     colorLight: "bronze-light",
     gradientFrom: "#E4007C",
     gradientTo: "#7B2D8E",
-    tone: "Tu negocio tiene con qué competir, pero hay brechas que no pueden esperar. El Mundial no se repite.",
+    tone: "Tienes con qué competir, pero hay brechas que no pueden esperar.",
+    tagline: "Tu negocio compite, pero hay huecos que cerrar antes",
   },
   {
     id: "time_to_enter",
@@ -39,7 +42,8 @@ export const cardTypes: CardType[] = [
     colorLight: "dark-red",
     gradientFrom: "#CE1126",
     gradientTo: "#3A0A0F",
-    tone: "Muchos negocios están igual que tú hoy. La diferencia la hace quien se prepare primero.",
+    tone: "Muchos están igual que tú. La diferencia la hace quien se prepara primero.",
+    tagline: "Tu negocio aún no está listo para el Mundial",
   },
 ];
 

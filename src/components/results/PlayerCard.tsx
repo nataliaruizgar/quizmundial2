@@ -25,6 +25,13 @@ const categoryPositionCode: Record<BusinessCategory, string> = {
   digital: "DG",
 };
 
+const categoryShortLabel: Record<BusinessCategory, string> = {
+  physical_products: "Productos",
+  food_beverage: "Alimentos",
+  health_wellness: "Bienestar",
+  digital: "Digital",
+};
+
 /** Animates a number from 0 to target with ease-out cubic. Starts after `delay` ms. */
 function useCountUp(target: number, durationMs = 1400, delayMs = 600) {
   const [value, setValue] = useState(0);
@@ -141,14 +148,19 @@ export function PlayerCard({
                   {"\uD83C\uDDF2\uD83C\uDDFD"}
                 </motion.div>
 
-                {/* Position code (e.g. "SB") */}
+                {/* Position code (e.g. "SB") + expanded label below */}
                 <motion.div
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.6 }}
-                  className="text-xl font-display font-extrabold text-white tracking-wider leading-none"
+                  className="flex flex-col items-center leading-none"
                 >
-                  {categoryPositionCode[businessCategory]}
+                  <span className="text-xl font-display font-extrabold text-white tracking-wider">
+                    {categoryPositionCode[businessCategory]}
+                  </span>
+                  <span className="text-[8px] font-bold uppercase tracking-wider text-white/60 mt-1">
+                    {categoryShortLabel[businessCategory]}
+                  </span>
                 </motion.div>
 
                 {/* Mexican tricolor divider — subtle identity mark */}
@@ -175,8 +187,8 @@ export function PlayerCard({
                 </motion.div>
               </aside>
 
-              {/* HERO: XL score number with count-up animation */}
-              <div className="flex-1 flex items-center justify-center">
+              {/* HERO: XL score number with count-up animation + scale label below */}
+              <div className="flex-1 flex flex-col items-center justify-center">
                 <motion.div
                   className="font-display font-extrabold leading-none text-white text-[130px] min-[375px]:text-[160px] sm:text-[180px] tabular-nums"
                   style={{
@@ -188,6 +200,14 @@ export function PlayerCard({
                 >
                   {animatedScore}
                 </motion.div>
+                <motion.span
+                  className="font-display font-bold text-white/60 text-[10px] uppercase tracking-[0.2em] mt-2"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1.6, duration: 0.4 }}
+                >
+                  de 100 puntos
+                </motion.span>
               </div>
             </div>
 
@@ -203,6 +223,9 @@ export function PlayerCard({
               </div>
               <div className="text-[11px] font-medium uppercase tracking-wider text-white/70 mt-1">
                 {categoryLabels[businessCategory]}
+              </div>
+              <div className="text-[12px] font-medium text-white/85 mt-2 px-2 leading-snug text-balance">
+                {cardType.tagline}
               </div>
             </motion.div>
 
@@ -251,6 +274,9 @@ function StatRow({
     >
       <span className="text-lg font-display font-extrabold text-white leading-none w-8 text-right tabular-nums">
         {attr.score}
+      </span>
+      <span className="text-sm leading-none" aria-hidden>
+        {attr.emoji}
       </span>
       <span className="text-[10px] font-bold uppercase tracking-wider text-white/75 leading-none">
         {attr.shortLabel}

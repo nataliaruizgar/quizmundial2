@@ -11,7 +11,7 @@ export const questions: Question[] = [
     options: [
       {
         id: "physical_products",
-        visual: { kind: "icon", name: "Package" },
+        visual: { kind: "icon", name: "Shirt" },
         label: "Productos físicos (ropa, accesorios, hogar, tecnología, mascotas...)",
         scoreValue: null,
       },
@@ -23,13 +23,13 @@ export const questions: Question[] = [
       },
       {
         id: "health_wellness",
-        visual: { kind: "icon", name: "HeartPulse" },
+        visual: { kind: "icon", name: "Sparkles" },
         label: "Salud y bienestar (suplementos, terapias, belleza, cuidado personal)",
         scoreValue: null,
       },
       {
         id: "digital",
-        visual: { kind: "icon", name: "Globe" },
+        visual: { kind: "icon", name: "Laptop" },
         label: "Servicios o productos digitales",
         scoreValue: null,
       },
@@ -80,27 +80,26 @@ export const questions: Question[] = [
   {
     id: "p3",
     number: 3,
-    title:
-      "Si hoy alguien busca en Google lo que vendes, ¿aparece tu negocio?",
+    title: "¿Apareces en Google cuando alguien busca lo que vendes?",
     attributes: ["DIG"],
     multiSelect: false,
     options: [
       {
         id: "yes_gmb",
         visual: { kind: "icon", name: "CheckCircle2", tone: "success" },
-        label: "Sí, tengo Google My Business y me encuentran fácil",
+        label: "Sí, me encuentran fácil",
         scoreValue: 95,
       },
       {
         id: "unsure",
         visual: { kind: "icon", name: "HelpCircle", tone: "neutral" },
-        label: "No sé, nunca lo he revisado",
+        label: "No sé, no lo he revisado",
         scoreValue: 50,
       },
       {
         id: "no",
         visual: { kind: "icon", name: "XCircle", tone: "danger" },
-        label: "No, no aparecería",
+        label: "No, no aparezco",
         scoreValue: 5,
       },
     ],
@@ -108,21 +107,20 @@ export const questions: Question[] = [
   {
     id: "p4",
     number: 4,
-    title:
-      "Hoy llega un turista extranjero a tu negocio y quiere comprarte. ¿Puedes cobrarle?",
+    title: "Si llega un turista extranjero, ¿puedes cobrarle?",
     attributes: ["COB"],
     multiSelect: false,
     options: [
       {
         id: "intl_and_national",
         visual: { kind: "icon", name: "CheckCircle2", tone: "success" },
-        label: "Sí, acepto tarjetas nacionales e internacionales sin problema",
+        label: "Sí, acepto tarjetas nacionales e internacionales",
         scoreValue: 95,
       },
       {
         id: "national_only",
         visual: { kind: "emoji", value: "\uD83C\uDDF2\uD83C\uDDFD" },
-        label: "Solo acepto tarjetas nacionales",
+        label: "Solo tarjetas nacionales",
         scoreValue: 55,
       },
       {
@@ -177,7 +175,7 @@ export const questions: Question[] = [
       },
       {
         id: "some_cities",
-        visual: { kind: "icon", name: "MapPin", tone: "warning" },
+        visual: { kind: "icon", name: "HelpCircle", tone: "neutral" },
         label: "Depende: solo a ciertas ciudades o estados",
         scoreValue: 55,
       },
@@ -211,7 +209,7 @@ export const questions: Question[] = [
       },
       {
         id: "would_run_out",
-        visual: { kind: "icon", name: "AlertCircle", tone: "danger" },
+        visual: { kind: "icon", name: "XCircle", tone: "danger" },
         label: "Me quedaría sin stock o sin capacidad de atender todo",
         scoreValue: 10,
       },
@@ -220,27 +218,26 @@ export const questions: Question[] = [
   {
     id: "p7",
     number: 7,
-    title:
-      "¿Puedes volver a escribirle a un cliente que te compró hace un mes para contarle algo nuevo o darle un descuento?",
+    title: "¿Puedes volver a contactar a tus clientes para ofrecerles algo?",
     attributes: ["CLI"],
     multiSelect: false,
     options: [
       {
         id: "organized_db",
         visual: { kind: "icon", name: "CheckCircle2", tone: "success" },
-        label: "Sí, tengo mi base de clientes organizada",
+        label: "Sí, tengo mi base organizada",
         scoreValue: 95,
       },
       {
         id: "some_contacts",
-        visual: { kind: "icon", name: "ClipboardList", tone: "warning" },
-        label: "Tengo algunos contactos guardados pero nada organizado",
+        visual: { kind: "icon", name: "HelpCircle", tone: "neutral" },
+        label: "Tengo algunos contactos sueltos",
         scoreValue: 50,
       },
       {
         id: "no_way",
         visual: { kind: "icon", name: "XCircle", tone: "danger" },
-        label: "No, no tengo forma de volver a contactarlos",
+        label: "No, no tengo cómo",
         scoreValue: 5,
       },
     ],
@@ -260,7 +257,7 @@ export const questions: Question[] = [
       },
       {
         id: "in_progress",
-        visual: { kind: "icon", name: "RefreshCw", tone: "warning" },
+        visual: { kind: "icon", name: "HelpCircle", tone: "neutral" },
         label: "Estoy en proceso",
         scoreValue: 55,
       },
