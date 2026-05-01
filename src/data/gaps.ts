@@ -5,7 +5,7 @@ export const gapDefinitions: GapContent[] = [
     id: "no_online_store",
     title: "Sin tienda en línea propia",
     content:
-      "El 70% de las PyMEs mexicanas no venden en línea (AMVO 2026). Piensa en tu tienda en línea como abrir una sucursal digital: una vitrina donde cualquier persona, en cualquier ciudad, puede ver todo lo que vendes las 24 horas. Con T1 Tienda puedes crearla hoy mismo solo escribiendo lo que vendes, sin saber nada de programación ni diseño. En menos de un minuto queda publicada y lista para cobrar y enviar el mismo día. Tómate unos minutos hoy para abrirla en t1.com: es más fácil de lo que crees.",
+      "Solo el 11% de las PyMEs mexicanas vende exclusivamente en canales digitales (AMVO 2025). Piensa en tu tienda en línea como abrir una sucursal digital: una vitrina donde cualquier persona, en cualquier ciudad, puede ver todo lo que vendes las 24 horas. Con T1 Tienda puedes crearla hoy mismo solo escribiendo lo que vendes, sin saber nada de programación ni diseño. En menos de un minuto queda publicada y lista para cobrar y enviar el mismo día. Tómate unos minutos hoy para abrirla en t1.com: es más fácil de lo que crees.",
     ctaLabel: "Crea tu tienda en T1",
     ctaUrl: "https://t1.com",
     hasCta: true,
@@ -23,7 +23,7 @@ export const gapDefinitions: GapContent[] = [
     id: "no_intl_cards",
     title: "No acepta tarjetas internacionales",
     content:
-      "Se esperan 280,000 turistas extranjeros durante el Mundial con gasto de $900-$2,000 USD por persona (Deloitte 2026). Si no puedes cobrarles, ninguno puede pagarte, aunque quieran. T1 Pagos te permite cobrar con tarjetas nacionales e internacionales, SPEI, Meses Sin Intereses y PayPal. Y con el link de pago, cobras desde WhatsApp, redes o donde sea, sin necesitar una terminal física. Dato: la tarjeta de crédito es el método más usado en eCommerce en México con 35% del mercado, y las billeteras digitales ya representan el 28% (PCMI 2024). Entre más formas de pago ofreces, menos ventas pierdes. Actívalo hoy en t1.com.",
+      "Se esperan 280,000 turistas extranjeros adicionales a México durante el Mundial con gasto promedio de ~$700 USD por persona (Deloitte). Si no puedes cobrarles, ninguno puede pagarte, aunque quieran. T1 Pagos te permite cobrar con tarjetas nacionales e internacionales, SPEI, Meses Sin Intereses y PayPal. Y con el link de pago, cobras desde WhatsApp, redes o donde sea, sin necesitar una terminal física. Dato: la tarjeta de crédito es el método más usado en eCommerce en México con 35% del mercado, y las billeteras digitales ya representan el 28% (PCMI 2024). Entre más formas de pago ofreces, menos ventas pierdes. Actívalo hoy en t1.com.",
     ctaLabel: "Activa T1 Pagos",
     ctaUrl: "https://t1.com",
     hasCta: true,
@@ -41,14 +41,14 @@ export const gapDefinitions: GapContent[] = [
     id: "no_stock",
     title: "Sin stock para pico de demanda",
     content:
-      "El Mundial genera +14% en ventas para el pequeño comercio (ANPEC 2026). Eso no es casualidad: es una ventana de oportunidad que solo se abre una vez. Habla con tus proveedores esta semana. Pide cotización para el doble de tu inventario habitual y negocia condiciones antes de junio. El que se prepara antes, gana después.",
+      "El Mundial 2026 podría traer hasta +14% en ventas para el pequeño comercio (ANPEC). Eso no es casualidad: es una ventana de oportunidad que solo se abre una vez. Habla con tus proveedores esta semana. Pide cotización para el doble de tu inventario habitual y negocia condiciones antes de junio. El que se prepara antes, gana después.",
     hasCta: false,
   },
   {
     id: "no_client_db",
     title: "Sin base de clientes organizada",
     content:
-      "Conseguir un cliente nuevo cuesta 5 veces más que volver a venderle a uno que ya te compró. Pero si no tienes sus datos, cada venta empieza desde cero. Imagina poder mandarle un descuento de cumpleaños, avisarle cuando llega algo nuevo, o invitarlo a una promoción exclusiva. Eso solo es posible cuando tienes a tus clientes organizados. T1 te permite guardar toda la información de tus clientes en un solo lugar, con su historial de compras listo para cuando lo necesites. Empieza en t1.com.",
+      "Conseguir un cliente nuevo cuesta hasta 5 veces más que volver a venderle a uno que ya te compró (Harvard Business Review, 2014). Pero si no tienes sus datos, cada venta empieza desde cero. Imagina poder mandarle un descuento de cumpleaños, avisarle cuando llega algo nuevo, o invitarlo a una promoción exclusiva. Eso solo es posible cuando tienes a tus clientes organizados. T1 te permite guardar toda la información de tus clientes en un solo lugar, con su historial de compras listo para cuando lo necesites. Empieza en t1.com.",
     ctaLabel: "Organiza tus clientes con T1",
     ctaUrl: "https://t1.com",
     hasCta: true,
@@ -57,7 +57,7 @@ export const gapDefinitions: GapContent[] = [
     id: "not_on_google",
     title: "No aparece en Google",
     content:
-      "El 46% de las búsquedas en Google tienen intención local (Google 2025). Eso significa que hay personas cerca de ti buscando exactamente lo que vendes: y si no apareces, le están comprando a alguien más. Date de alta gratis en Google My Business en business.google.com: son 10 minutos que pueden cambiar cuánta gente llega a tu negocio. Agrega tu dirección, horario y fotos de tus productos.",
+      "El 46% de las búsquedas en Google tienen intención local (SEMrush). Eso significa que hay personas cerca de ti buscando exactamente lo que vendes: y si no apareces, le están comprando a alguien más. Date de alta gratis en Google My Business en business.google.com: son 10 minutos que pueden cambiar cuánta gente llega a tu negocio. Agrega tu dirección, horario y fotos de tus productos.",
     hasCta: false,
   },
   {

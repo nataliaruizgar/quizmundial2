@@ -14,14 +14,6 @@ interface GapRule {
 
 const gapRules: GapRule[] = [
   {
-    gapId: "no_online_store",
-    detect: (a) => {
-      const p2 = Array.isArray(a.p2) ? a.p2 : [];
-      return !p2.includes("own_store");
-    },
-    excludes: ["social_only"],
-  },
-  {
     gapId: "social_only",
     detect: (a) => {
       const p2 = Array.isArray(a.p2) ? a.p2 : [];
@@ -30,6 +22,14 @@ const gapRules: GapRule[] = [
       const hasStoreOrMarketplace =
         p2.includes("own_store") || p2.includes("marketplaces");
       return hasSocialOrWhatsapp && !hasStoreOrMarketplace;
+    },
+    excludes: ["no_online_store"],
+  },
+  {
+    gapId: "no_online_store",
+    detect: (a) => {
+      const p2 = Array.isArray(a.p2) ? a.p2 : [];
+      return !p2.includes("own_store");
     },
   },
   {

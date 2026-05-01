@@ -40,8 +40,8 @@ export const insightConfigs: InsightConfig[] = [
           emoji: "\uD83C\uDF1F",
           opener: "¡Vas adelante!",
           headline:
-            "Solo el 5.6% de PyMEs mexicanas tiene sitio web propio. Ya estás adelante.",
-          source: "INEGI, Censo Económico 2024",
+            "Solo el 26.2% de los negocios en México usa internet para sus actividades. Aparecer en Google ya te pone adelante.",
+          source: "INEGI, MiPyMEs 2025",
         },
       },
       {
@@ -51,8 +51,8 @@ export const insightConfigs: InsightConfig[] = [
           emoji: "\uD83D\uDCA1",
           opener: "¡Te toca entrar al juego!",
           headline:
-            "94.4% de los negocios en México no tiene presencia digital propia.",
-          source: "INEGI 2024",
+            "94.4% de los negocios en México no vende por internet.",
+          source: "INEGI, Censos Económicos 2024",
         },
       },
     ],
@@ -77,8 +77,8 @@ export const insightConfigs: InsightConfig[] = [
           emoji: "\uD83D\uDE80",
           opener: "¡Listo para el Mundial!",
           headline:
-            "El Mundial 2026 generará más de $200 mil MDP para México.",
-          source: "CONCANACO SERVYTUR 2025",
+            "El Mundial 2026 podría generar hasta $200 mil MDP de derrama en México.",
+          source: "CONCANACO SERVYTUR 2026",
         },
       },
       {
@@ -88,8 +88,8 @@ export const insightConfigs: InsightConfig[] = [
           emoji: "\uD83C\uDDF2\uD83C\uDDFD",
           opener: "¡Es momento de ampliar tu envío!",
           headline:
-            "Más de 5 millones de mexicanos viajarán entre CDMX, Monterrey y Guadalajara durante el Mundial.",
-          source: "SECTUR / FIFA 2025",
+            "Hasta 5.5 millones de visitantes llegarán a México por el Mundial 2026.",
+          source: "SECTUR 2025",
         },
       },
       {
@@ -100,7 +100,7 @@ export const insightConfigs: InsightConfig[] = [
           opener: "¿Sabías que?",
           headline:
             "El e-commerce en México creció 20% en 2024: $789 mil MDP.",
-          source: "AMVO 2024",
+          source: "AMVO, Estudio de Venta Online 2025",
         },
       },
     ],
@@ -108,8 +108,8 @@ export const insightConfigs: InsightConfig[] = [
       emoji: "\u26BD",
       opener: "¿Sabías que?",
       headline:
-        "El Mundial 2026 generará más de $200 mil MDP para México.",
-      source: "CONCANACO SERVYTUR 2025",
+        "El Mundial 2026 podría generar hasta $200 mil MDP de derrama en México.",
+      source: "CONCANACO SERVYTUR 2026",
     },
   },
 
@@ -124,8 +124,8 @@ export const insightConfigs: InsightConfig[] = [
           emoji: "\uD83C\uDFC6",
           opener: "¡Tienes ventaja!",
           headline:
-            "65% de los ingresos vienen de clientes que ya te compraron.",
-          source: "Shopify / Smile.io 2025",
+            "El 5% de los clientes más frecuentes genera el 35% de los ingresos en e-commerce.",
+          source: "Smile.io, State of Ecommerce Customer Loyalty 2025",
         },
       },
       {
@@ -155,8 +155,8 @@ export const insightConfigs: InsightConfig[] = [
       emoji: "\uD83D\uDC65",
       opener: "¿Sabías que?",
       headline:
-        "65% de los ingresos vienen de clientes que ya te compraron.",
-      source: "Shopify / Smile.io 2025",
+        "El 5% de los clientes más frecuentes genera el 35% de los ingresos en e-commerce.",
+      source: "Smile.io 2025",
     },
   },
 ];
